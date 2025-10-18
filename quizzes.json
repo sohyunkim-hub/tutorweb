@@ -1,0 +1,99 @@
+[
+  {
+    "id": 1,
+    "title": "수학 기초 문제",
+    "questions": [
+      {
+        "question": "2 + 2는 얼마인가요?",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "answerIndex": 1,
+        "comment": "2 + 2 = 4 입니다. 기본적인 덧셈 문제였습니다."
+      },
+      {
+        "question": "10 - 3은 얼마인가요?",
+        "options": [
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "answerIndex": 1,
+        "comment": "10 - 3 = 7 입니다. 뺄셈을 정확히 계산했습니다."
+      },
+      {
+        "question": "5 × 3은 얼마인가요?",
+        "options": [
+          "12",
+          "15",
+          "18",
+          "20"
+        ],
+        "answerIndex": 1,
+        "comment": "5 × 3 = 15 입니다. 곱셈을 잘 계산했습니다."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "한국사 문제",
+    "questions": [
+      {
+        "question": "조선왕조의 첫 번째 왕은 누구인가요?",
+        "options": [
+          "태조",
+          "정종",
+          "태종",
+          "세종"
+        ],
+        "answerIndex": 0,
+        "comment": "조선왕조의 첫 번째 왕은 태조 이성계입니다."
+      },
+      {
+        "question": "세종대왕이 만든 문자는 무엇인가요?",
+        "options": [
+          "한글",
+          "한자",
+          "가나",
+          "라틴문자"
+        ],
+        "answerIndex": 0,
+        "comment": "세종대왕이 만든 문자는 한글(훈민정음)입니다."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "영단어 퀴즈",
+    "questions": [
+      {
+        "question": "ancestor",
+        "options": [
+          "조상",
+          "후손"
+        ],
+        "answerIndex": 0,
+        "comment": "조상"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "영단어 퀴즈",
+    "questions": [
+      {
+        "question": "ancestor",
+        "options": [
+          "조상",
+          "후손"
+        ],
+        "answerIndex": 0,
+        "comment": "조상"
+      }
+    ]
+  }
+]

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>퀴즈 앱</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 퀴즈 앱</h1>
+            <p>개인 과외자를 위한 퀴즈 시스템</p>
+        </div>
+
+        <!-- 모드 선택 화면 -->
+        <div id="modeSelection" class="mode-selection">
+            <button class="mode-btn" onclick="showTeacherMode()">👨‍🏫 선생님 모드</button>
+            <button class="mode-btn" onclick="showStudentMode()">👨‍🎓 학생 모드</button>
+        </div>
+
+        <!-- 선생님 모드 -->
+        <div id="teacherMode" class="hidden">
+            <div class="back-btn">
+                <button class="btn btn-secondary" onclick="showModeSelection()">← 메인으로</button>
+            </div>
+            <div class="quiz-list">
+                <h2>퀴즈 관리</h2>
+                <button class="btn btn-success" onclick="showAddQuizForm()">새 퀴즈 추가</button>
+                <div id="quizList"></div>
+            </div>
+        </div>
+
+        <!-- 학생 모드 -->
+        <div id="studentMode" class="hidden">
+            <div class="back-btn">
+                <button class="btn btn-secondary" onclick="showModeSelection()">← 메인으로</button>
+            </div>
+            <div class="quiz-list">
+                <h2>퀴즈 선택</h2>
+                <div id="studentQuizList"></div>
+            </div>
+        </div>
+
+        <!-- 퀴즈 풀이 화면 -->
+        <div id="quizPlay" class="hidden">
+            <div class="back-btn">
+                <button class="btn btn-secondary" onclick="showStudentMode()">← 목록으로</button>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="question-container">
+                <div class="question-number" id="questionNumber"></div>
+                <div class="question-text" id="questionText"></div>
+                <div class="options" id="options"></div>
+                <button class="btn btn-primary" id="submitBtn" onclick="submitAnswer()">답안 제출</button>
+            </div>
+        </div>
+
+        <!-- 최종 결과 화면 -->
+        <div id="finalResult" class="hidden">
+            <div class="final-result">
+                <h2>🎉 퀴즈 완료!</h2>
+                <div class="score" id="finalScore"></div>
+                <p>총 <span id="totalQuestions"></span>문제 중 <span id="correctAnswers"></span>문제를 맞혔습니다!</p>
+                <button class="btn btn-primary" onclick="showStudentMode()">다른 퀴즈 풀기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 퀴즈 편집 모달 -->
+    <div id="editModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">퀴즈 편집</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="quizEditForm">
+                    <div class="form-group">
+                        <label>퀴즈 제목:</label>
+                        <input type="text" id="editTitle" required>
+                    </div>
+                    <div id="questionsContainer">
+                        <!-- 문제들이 동적으로 추가됨 -->
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-warning" onclick="addQuestion()">➕ 문제 추가</button>
+                        <button type="submit" class="btn btn-primary">💾 저장</button>
+                        <button type="button" class="btn btn-secondary" onclick="closeModal()">❌ 취소</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 새 퀴즈 추가 모달 -->
+    <div id="addModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>새 퀴즈 추가</h2>
+                <span class="close" onclick="closeAddModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="quizAddForm">
+                    <div class="form-group">
+                        <label>📝 퀴즈 제목:</label>
+                        <input type="text" id="addTitle" placeholder="예: 중학교 1학년 수학 문제" required>
+                    </div>
+                    <div id="addQuestionsContainer">
+                        <!-- 문제들이 동적으로 추가됨 -->
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-warning" onclick="addQuestionToNew()">➕ 문제 추가</button>
+                        <button type="submit" class="btn btn-success">✅ 추가</button>
+                        <button type="button" class="btn btn-secondary" onclick="closeAddModal()">❌ 취소</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
